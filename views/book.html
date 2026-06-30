@@ -1,0 +1,95 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kitob Do'koni</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+
+    <link rel="stylesheet" href="https://cdn.datatables.net/2.3.8/css/dataTables.dataTables.css">
+</head>
+<body>
+
+<header>
+    <h1> 📚 Kitob Do'koni <span style="font-size: 15px"> ( admin ) </span> </h1>
+    <nav>
+        <a href="/">Asosiy sayt</a>
+        <a href="/books">Kitoblar</a>
+        <a href="/exit">Chiqish</a>
+    </nav>
+</header>
+
+<div style="display: flex; justify-content: center; margin-top: 15px;">
+    <div style="width: 75vw;">
+
+        <div style="display: flex; justify-content: space-between; margin: 20px 0;">
+            <div style="font-size: 24px; font-weight: bold;">
+                Kitoblar ro'yhati
+            </div>
+            <div>
+                <a style="text-decoration: none; color: black; font-size: 20px"
+                   href="/book/add">Yangi kitob qo'shish</a>
+            </div>
+        </div>
+
+
+        <table id="example" class="display">
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Lang</th>
+                <th>Year</th>
+                <th>Pages</th>
+                <th>ISBN</th>
+                <th>Author</th>
+                <th>Image</th>
+                <th>Amallar</th>
+            </tr>
+            </thead>
+            <tbody>
+
+            {{  range .Books }}
+
+            <tr>
+                <td>{{ .ID }}</td>
+                <td>{{ .Name }}</td>
+                <td>{{ .Lang }}</td>
+                <td>{{ .Year }}</td>
+                <td>{{ .Pages }}</td>
+                <td>{{ .ISBN }}</td>
+                <td>{{ .Author }}</td>
+                <td>{{ .Image }}</td>
+                <td>
+                    <a href="/book/{{.ID}}/view"> Ko'rish </a>
+                    <a href="/book/{{.ID}}/edit"> Tahrirlash </a>
+                    <a href="/book/{{.ID}}/delete"> O'chirish </a>
+                </td>
+            </tr>
+
+            {{ end }}
+
+            </tbody>
+        </table>
+    </div>
+</div>
+
+
+<script src="https://code.jquery.com/jquery-3.7.1.js"></script>
+<script src="https://cdn.datatables.net/2.3.8/js/dataTables.js"></script>
+
+<script>
+    let table = new DataTable('#example', {
+        language: {
+            url: 'https://cdn.datatables.net/plug-ins/2.0.8/i18n/uz.json',
+        },
+    });
+</script>
+
+<footer style="display: flex; margin-top: 100vh;">
+    <p>© 2026 Kitob Do'koni</p>
+</footer>
+
+</body>
+</html>

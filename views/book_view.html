@@ -1,0 +1,54 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kitob Do'koni</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+<header>
+    <h1> 📚 Kitob Do'koni <span style="font-size: 15px"> ( admin ) </span> </h1>
+    <nav>
+        <a href="/">Asosiy sayt</a>
+        <a href="/books">Kitoblar</a>
+        <a href="/exit">Chiqish</a>
+    </nav>
+</header>
+
+<div style="display: flex; justify-content: center; margin-top: 15px;">
+    <div style="width: 75vw;">
+
+        <div style="display: flex; justify-content: space-between; margin: 20px 0;">
+            <div style="font-size: 24px; font-weight: bold;">
+                Kitobning ma'lumoti
+            </div>
+            <div>
+                <a style="text-decoration: none; color: black; font-size: 20px"
+                   href="/books"> Barcha kitoblar </a>
+            </div>
+        </div>
+
+        <div>
+            <p>ID:   {{ .Book.ID }} </p>
+            <p>Name:   {{ .Book.Name }} </p>
+            <p>Lang:   {{ .Book.Lang }} </p>
+            <p>Year:   {{ .Book.Year }} </p>
+            <p>Pages:   {{ .Book.Pages }} </p>
+            <p>ISBN:   {{ .Book.ISBN }} </p>
+            <p>Author:   {{ .Book.Author }} </p>
+            <p>Image:   {{ .Book.Image }} </p>
+            <p>CreatedAt:   {{ .Book.CreatedAt.Format "02:01:2006 15:04" }} </p>
+        </div>
+
+    </div>
+</div>
+
+<footer style="display: flex; margin-top: 100vh;">
+    <p>© 2026 Kitob Do'koni</p>
+</footer>
+
+</body>
+</html>

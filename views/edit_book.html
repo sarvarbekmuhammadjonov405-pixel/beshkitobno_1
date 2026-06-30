@@ -1,0 +1,122 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kitob Do'koni</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+
+    <style>
+        .kard {
+            width: 50vw;
+            background-color: #2c3e50;
+            display: grid;
+            gap: 15px;
+            padding: 15px;
+            border-radius: 15px;
+        }
+
+        input {
+            font-size: 24px;
+            border-radius: 10px;
+            padding: 10px;
+            border: 0;
+            outline: none;
+        }
+
+        /* Standart inputni butunlay yashiramiz */
+        .hidden-input {
+            display: none;
+        }
+
+        /* Labelni tugma ko'rinishiga keltiramiz */
+        .custom-button {
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: #007bff;
+            color: white;
+            border-radius: 5px;
+            cursor: pointer;
+            font-family: sans-serif;
+            transition: background 0.3s ease;
+            margin-bottom: 15px;
+        }
+
+        .custom-button:hover {
+            background-color: #0056b3;
+        }
+
+        button{
+            margin: auto;
+            background-color: white;
+            color: black;
+            font-size: 20px;
+            font-weight: bold;
+            width: 50%;
+        }
+        button:hover{
+            background-color: #bccbed;
+            color: black;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1> 📚 Kitob Do'koni <span style="font-size: 15px"> ( admin ) </span></h1>
+    <nav>
+        <a href="/">Asosiy sayt</a>
+        <a href="/books">Kitoblar</a>
+        <a href="/exit">Chiqish</a>
+    </nav>
+</header>
+
+<div style="display: flex; justify-content: center; margin-top: 15px;">
+    <div style="width: 75vw;">
+
+        <div style="display: flex; justify-content: space-between; margin: 20px 0;">
+            <div style="font-size: 24px; font-weight: bold;">
+                Kitobni tahrirlash
+            </div>
+            <div>
+                <a style="text-decoration: none; color: black; font-size: 20px"
+                   href="/books"> Ortga </a>
+            </div>
+        </div>
+
+        <form action="/book/{{.Book.ID}}/update" method="post">
+
+            <div style="display: flex; justify-content: center; margin-top: 15px;">
+                <div class="kard">
+                    <input value="{{ .Book.Name }}" type="text" name="Name" placeholder="Kitob nomini yozing...">
+                    <input value="{{ .Book.Lang }}" type="text" name="Lang" placeholder="Kitob yozilgan tilni yozing...">
+                    <input value="{{ .Book.Year }}" type="number" name="Year" placeholder="Kitob chiqqan yil...">
+                    <input value="{{ .Book.Pages }}" type="number" name="Pages" placeholder="Kitobning sahifalari soni...">
+                    <input value="{{ .Book.ISBN }}" type="text" name="ISBN" placeholder="Kitobni ISBN raqami...">
+                    <input value="{{ .Book.Author }}" type="text" name="Author" placeholder="Kitobning muallifi...">
+
+                    <div class="upload-wrapper">
+                        <input name="Image" type="file" id="file-upload" class="hidden-input">
+                        <label for="file-upload" class="custom-button">
+                            📁 Kitob rasmini yuklash
+                        </label>
+                    </div>
+
+                    <button type="submit"> Saqlash </button>
+
+                </div>
+            </div>
+
+        </form>
+
+    </div>
+</div>
+
+
+<footer style="display: flex; margin-top: 100vh;">
+    <p>© 2026 Kitob Do'koni</p>
+</footer>
+
+</body>
+</html>
